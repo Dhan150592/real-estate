@@ -1,0 +1,182 @@
+import { useState } from 'react'
+
+const initialFormState = {
+  name: '',
+  city: '',
+  subCategory: '1 BHK',
+  category: 'Villa',
+  sqft: '',
+  description: '',
+}
+
+function UploadProperty() {
+  const [formValues, setFormValues] = useState(initialFormState)
+  const [imageFile, setImageFile] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
+  const [errorMessage, setErrorMessage] = useState('')
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setFormValues((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleImageChange = (event) => {
+    const file = event.target.files?.[0] ?? null
+    setImageFile(file)
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setErrorMessage('')
+    setSuccessMessage('')
+
+    if (!imageFile) {
+      setErrorMessage('Please select an image before submitting.')
+      return
+    }
+
+    setIsSubmitting(true)
+
+    try {
+      const payload = new FormData()
+      payload.append('name', formValues.name)
+      payload.append('city', formValues.city)
+      payload.append('subCategory', formValues.subCategory)
+      payload.append('category', formValues.category)
+      payload.append('sqft', formValues.sqft)
+      payload.append('description', formValues.description)
+      payload.append('image', imageFile)
+
+      const response = await fetch('/api/properties', {
+        method: 'POST',
+        body: payload,
+      })
+
+      const rawResponse = await response.text()
+      let data = null
+      try {
+        data = rawResponse ? JSON.parse(rawResponse) : null
+      } catch {
+        data = null
+      }
+
+      if (!response.ok) {
+        throw new Error(data?.message || 'Property upload failed.')
+      }
+
+      setSuccessMessage('Property uploaded successfully.')
+      setFormValues(initialFormState)
+      setImageFile(null)
+      event.target.reset()
+    } catch (error) {
+      setErrorMessage(error.message || 'Something went wrong while uploading.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <section className="container upload-page">
+      <div className="upload-card">
+        <h1>Upload Property</h1>
+        <p className="muted">Add a new property with image and key details.</p>
+
+        {successMessage && <p className="success-message">{successMessage}</p>}
+        {errorMessage && <p className="error-message">{errorMessage}</p>}
+
+        <form onSubmit={handleSubmit} className="upload-form">
+          <label>
+            Property Name
+            <input
+              type="text"
+              name="name"
+              value={formValues.name}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            City
+            <input
+              type="text"
+              name="city"
+              value={formValues.city}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            Property Sub Category
+            <select
+              name="subCategory"
+              value={formValues.subCategory}
+              onChange={handleChange}
+              required
+            >
+              <option value="1 BHK">1 BHK</option>
+              <option value="2 BHK">2 BHK</option>
+              <option value="3 BHK">3 BHK</option>
+              <option value="NA">NA</option>
+            </select>
+          </label>
+
+          <label>
+            Property Category
+            <select
+              name="category"
+              value={formValues.category}
+              onChange={handleChange}
+              required
+            >
+              <option value="Villa">Villa</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Land">Land</option>
+            </select>
+          </label>
+
+          <label>
+            SQFT Area
+            <input
+              type="number"
+              name="sqft"
+              min="1"
+              value={formValues.sqft}
+              onChange={handleChange}
+              required
+            />
+          </label>
+
+          <label>
+            Description (optional)
+            <textarea
+              name="description"
+              value={formValues.description}
+              onChange={handleChange}
+              rows={4}
+            />
+          </label>
+
+          <label>
+            Image Upload
+            <input
+              type="file"
+              name="image"
+              accept="image/*"
+              onChange={handleImageChange}
+              required
+            />
+          </label>
+
+          <button type="submit" className="button primary" disabled={isSubmitting}>
+            {isSubmitting ? 'Uploading...' : 'Upload Property'}
+          </button>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+export default UploadProperty

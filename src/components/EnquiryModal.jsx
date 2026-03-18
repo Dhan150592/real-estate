@@ -6,9 +6,11 @@ const initialForm = {
   message: '',
 }
 
-function EnquiryModal({ isOpen, onClose, propertyTitle }) {
+function EnquiryModal({ isOpen, onClose, propertyTitle, propertyId }) {
   const [formData, setFormData] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
   if (!isOpen) return null
 
@@ -17,18 +19,52 @@ function EnquiryModal({ isOpen, onClose, propertyTitle }) {
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    console.log('Enquiry submitted:', {
-      ...formData,
-      property: propertyTitle,
-    })
-    setSubmitted(true)
-    setFormData(initialForm)
+    setErrorMessage('')
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          propertyTitle,
+          propertyId,
+        }),
+      })
+
+      const rawResponse = await response.text()
+      let data = null
+
+      try {
+        data = rawResponse ? JSON.parse(rawResponse) : null
+      } catch {
+        data = null
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          data?.message ||
+            'Failed to submit enquiry. Please ensure backend is running and API route is available.'
+        )
+      }
+
+      setSubmitted(true)
+      setFormData(initialForm)
+    } catch (error) {
+      setErrorMessage(error.message || 'Failed to submit enquiry.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleClose = () => {
     setSubmitted(false)
+    setErrorMessage('')
     onClose()
   }
 
@@ -52,6 +88,7 @@ function EnquiryModal({ isOpen, onClose, propertyTitle }) {
           </p>
         ) : (
           <form onSubmit={handleSubmit} className="enquiry-form">
+            {errorMessage && <p className="error-message">{errorMessage}</p>}
             <input
               type="text"
               name="name"
@@ -76,8 +113,8 @@ function EnquiryModal({ isOpen, onClose, propertyTitle }) {
               rows="4"
               required
             />
-            <button type="submit" className="button primary">
-              Submit
+            <button type="submit" className="button primary" disabled={isSubmitting}>
+              {isSubmitting ? 'Submitting...' : 'Submit'}
             </button>
           </form>
         )}

@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Property {
+  id          Int       @id @default(autoincrement())
+  name        String
+  city        String
+  subCategory String
+  category    String
+  sqft        Int
+  description String?
+  imageUrl    String
+  createdAt   DateTime  @default(now())
+  enquiries   Enquiry[]
+}
+
+model Enquiry {
+  id            Int       @id @default(autoincrement())
+  name          String
+  mobile        String
+  message       String
+  propertyTitle String
+  propertyId    Int?
+  createdAt     DateTime  @default(now())
+  property      Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+}

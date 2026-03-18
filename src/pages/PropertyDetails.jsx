@@ -1,20 +1,55 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import EnquiryModal from '../components/EnquiryModal'
-import properties from '../data/properties'
 
-function formatCurrency(value) {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(value)
-}
+const DEFAULT_PROPERTY_IMAGE =
+  'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80'
 
 function PropertyDetails() {
   const { id } = useParams()
+  const [property, setProperty] = useState(null)
+  const [isLoading, setIsLoading] = useState(true)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const property = properties.find((item) => item.id === Number(id))
+
+  useEffect(() => {
+    const loadProperty = async () => {
+      try {
+        const response = await fetch(`/api/properties/${id}`)
+        if (response.ok) {
+          const data = await response.json()
+          setProperty(data)
+          return
+        }
+
+        // Fallback when backend runs without /properties/:id route
+        const listResponse = await fetch('/api/properties')
+        if (!listResponse.ok) {
+          setProperty(null)
+          return
+        }
+
+        const listData = await listResponse.json()
+        const matchedProperty = Array.isArray(listData)
+          ? listData.find((item) => item.id === Number(id))
+          : null
+        setProperty(matchedProperty || null)
+      } catch {
+        setProperty(null)
+      } finally {
+        setIsLoading(false)
+      }
+    }
+
+    loadProperty()
+  }, [id])
+
+  if (isLoading) {
+    return (
+      <section className="container details-page">
+        <h2>Loading property details...</h2>
+      </section>
+    )
+  }
 
   if (!property) {
     return (
@@ -31,26 +66,31 @@ function PropertyDetails() {
     <section className="container details-page">
       <div className="details-grid">
         <div className="details-images">
-          {property.images.map((image, index) => (
-            <img
-              key={image}
-              src={image}
-              alt={`${property.title} ${index + 1}`}
-              className="details-image"
-            />
-          ))}
+          <img
+            src={
+              property.imageUrl
+                ? `http://localhost:3000${property.imageUrl}`
+                : DEFAULT_PROPERTY_IMAGE
+            }
+            alt={property.name}
+            className="details-image"
+            onError={(event) => {
+              event.currentTarget.onerror = null
+              event.currentTarget.src = DEFAULT_PROPERTY_IMAGE
+            }}
+          />
         </div>
 
         <div className="details-info">
-          <h1>{property.title}</h1>
-          <p className="price">{formatCurrency(property.price)}</p>
-          <p className="muted">{property.location}</p>
+          <h1>{property.name}</h1>
+          <p className="price">{property.category}</p>
+          <p className="muted">{property.city}</p>
           <ul className="details-list">
-            <li>Bedrooms: {property.bedrooms}</li>
-            <li>Bathrooms: {property.bathrooms}</li>
-            <li>Area: {property.area} sqft</li>
+            <li>Type: {property.subCategory}</li>
+            <li>Area: {property.sqft} sqft</li>
+            <li>Created At: {new Date(property.createdAt).toLocaleDateString()}</li>
           </ul>
-          <p>{property.description}</p>
+          <p>{property.description || 'No description available.'}</p>
 
           <div className="details-actions">
             <button
@@ -58,7 +98,7 @@ function PropertyDetails() {
               className="button primary"
               onClick={() => setIsModalOpen(true)}
             >
-              Enquiry
+              Send Enquiry
             </button>
             <Link to="/" className="button secondary">
               Back to Home
@@ -70,7 +110,8 @@ function PropertyDetails() {
       <EnquiryModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        propertyTitle={property.title}
+        propertyTitle={property.name}
+        propertyId={property.id}
       />
     </section>
   )

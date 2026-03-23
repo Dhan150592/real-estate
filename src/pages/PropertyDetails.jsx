@@ -84,11 +84,25 @@ function PropertyDetails() {
         <div className="details-info">
           <h1>{property.name}</h1>
           <p className="price">{property.category}</p>
-          <p className="muted">{property.city}</p>
+          <p className="muted meta-with-icon">
+            <span className="mini-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="12" cy="10" r="2.3" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </span>
+            {property.city}
+          </p>
           <ul className="details-list">
             <li>Type: {property.subCategory}</li>
             <li>Area: {property.sqft} sqft</li>
-            <li>Created At: {new Date(property.createdAt).toLocaleDateString()}</li>
+            <li>Posted Date: {new Date(property.createdAt).toLocaleDateString()}</li>
           </ul>
           <p>{property.description || 'No description available.'}</p>
 

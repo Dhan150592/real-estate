@@ -187,6 +187,7 @@ textarea:focus {
   padding: 0.72rem 1rem;
   font: inherit;
   font-weight: 600;
+  min-height: 44px;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
   display: inline-flex;
@@ -210,6 +211,23 @@ textarea:focus {
 .button.secondary {
   background: #e8cc7a;
   color: #1b1f4b;
+}
+
+.button:focus-visible,
+.filter-chip:focus-visible,
+.nav-link:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(27, 31, 75, 0.35);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .search-reset-btn {
@@ -243,36 +261,6 @@ textarea:focus {
   margin: 0;
   color: #6b7280;
   font-weight: 600;
-}
-
-.listing-toolbar {
-  display: flex;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-.filter-chip {
-  border: 1px solid #d9c483;
-  background: #fdf2cf;
-  color: var(--brand-navy);
-  border-radius: 999px;
-  padding: 0.38rem 0.8rem;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.filter-chip:hover {
-  background: #f3dd9a;
-}
-
-.filter-chip.active {
-  background: var(--brand-navy);
-  color: #ffffff;
-  border-color: var(--brand-navy);
 }
 
 .property-list {
@@ -314,6 +302,29 @@ textarea:focus {
   font-size: 1.15rem;
 }
 
+.property-badge-row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+}
+
+.trust-badge {
+  border: 1px solid #b8d4b5;
+  background: #e9f7e8;
+  color: #0f5132;
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.trust-badge.secondary {
+  border-color: #d8bf73;
+  background: #fff4cf;
+  color: #5c4608;
+}
+
 .property-type-badge {
   background: rgba(232, 204, 122, 0.45);
   border: 1px solid #dbc276;
@@ -344,12 +355,36 @@ textarea:focus {
 .fact-label {
   color: #6b7280;
   font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .fact-value {
   color: var(--brand-navy);
   font-weight: 700;
   font-size: 0.95rem;
+}
+
+.meta-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mini-icon {
+  width: 14px;
+  height: 14px;
+  color: #6b7280;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mini-icon svg {
+  width: 100%;
+  height: 100%;
 }
 
 .property-list-description {
@@ -364,6 +399,71 @@ textarea:focus {
 .property-list-actions {
   margin-top: auto;
   padding-top: 0.9rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px dashed #d8bf73;
+  background: #fff5d7;
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+}
+
+.empty-state h3 {
+  margin: 0;
+  color: var(--brand-navy);
+}
+
+.empty-state p {
+  margin: 0;
+  color: #5b6474;
+}
+
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton-block {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #efe4be 25%, #f8f0d4 37%, #efe4be 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-image {
+  min-height: 220px;
+}
+
+.skeleton-title {
+  height: 22px;
+  width: 65%;
+  margin-bottom: 0.65rem;
+}
+
+.skeleton-text {
+  height: 14px;
+  width: 80%;
+}
+
+.skeleton-fact {
+  min-height: 54px;
+}
+
+.skeleton-button {
+  height: 42px;
+  width: 160px;
+}
+
+.animate-in {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: cardIn 0.35s ease forwards;
 }
 
 .property-grid {
@@ -588,6 +688,22 @@ textarea:focus {
   color: #d7bf73;
 }
 
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes cardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 960px) {
   .search-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -659,6 +775,10 @@ textarea:focus {
 
   .property-list-actions .button,
   .details-actions .button {
+    width: 100%;
+  }
+
+  .empty-state .button {
     width: 100%;
   }
 

@@ -8,7 +8,7 @@ import {
   getProperties,
   getPropertyById,
 } from '../controllers/propertyController.js'
-import { createEnquiry } from '../controllers/enquiryController.js'
+import { createEnquiry, getEnquiries } from '../controllers/enquiryController.js'
 
 const router = Router()
 const __filename = fileURLToPath(import.meta.url)
@@ -32,6 +32,7 @@ const upload = multer({ storage })
 router.post('/properties', upload.single('image'), createProperty)
 router.get('/properties', getProperties)
 router.get('/properties/:id', getPropertyById)
+router.get('/enquiries', getEnquiries)
 router.post('/enquiries', createEnquiry)
 
 export default router

@@ -1,5 +1,20 @@
 import prisma from '../prismaClient.js'
 
+export async function getEnquiries(_req, res) {
+  try {
+    const enquiries = await prisma.enquiry.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        property: { select: { id: true, name: true } },
+      },
+    })
+    return res.status(200).json(enquiries)
+  } catch (error) {
+    console.error('Error fetching enquiries:', error)
+    return res.status(500).json({ message: 'Failed to fetch enquiries.' })
+  }
+}
+
 export async function createEnquiry(req, res) {
   try {
     const { name, mobile, message, propertyTitle, propertyId } = req.body

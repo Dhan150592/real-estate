@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
 const initialFormState = {
   name: '',
@@ -10,6 +11,8 @@ const initialFormState = {
 }
 
 function UploadProperty() {
+  const location = useLocation()
+  const isAdminRoute = location.pathname.startsWith('/admin')
   const [formValues, setFormValues] = useState(initialFormState)
   const [imageFile, setImageFile] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -79,6 +82,11 @@ function UploadProperty() {
   return (
     <section className="container upload-page">
       <div className="upload-card">
+        {isAdminRoute && (
+          <p className="admin-upload-back">
+            <Link to="/admin">← Admin home</Link>
+          </p>
+        )}
         <h1>Upload Property</h1>
         <p className="muted">Add a new property with image and key details.</p>
 

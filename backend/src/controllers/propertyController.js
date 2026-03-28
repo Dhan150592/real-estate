@@ -2,7 +2,8 @@ import prisma from '../prismaClient.js'
 
 export async function createProperty(req, res) {
   try {
-    const { name, city, subCategory, category, sqft, description } = req.body
+    const body = req.body ?? {}
+    const { name, city, subCategory, category, sqft, description } = body
 
     if (!name || !city || !subCategory || !category || !sqft || !req.file) {
       return res.status(400).json({ message: 'Missing required fields or image file.' })
@@ -13,6 +14,10 @@ export async function createProperty(req, res) {
       return res.status(400).json({ message: 'SQFT must be a valid positive number.' })
     }
 
+    // Store root-relative path only; frontend resolves against current origin
+    // (avoids wrong host / http vs https and /eesa-builders/ relative resolution bugs)
+    const imageUrl = `/uploads/${req.file.filename}`
+
     const property = await prisma.property.create({
       data: {
         name: name.trim(),
@@ -21,7 +26,7 @@ export async function createProperty(req, res) {
         category,
         sqft: parsedSqft,
         description: description?.trim() || null,
-        imageUrl: `/uploads/${req.file.filename}`,
+        imageUrl,
       },
     })
 

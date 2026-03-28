@@ -281,8 +281,40 @@ textarea:focus-visible {
 
 .property-list-image-wrap {
   border-radius: 10px;
+  overflow: visible;
+  background: transparent;
+}
+
+.property-display-image-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.property-display-image-frame {
+  border-radius: 10px;
   overflow: hidden;
   background: #f3f4f6;
+}
+
+.property-image-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  background: repeating-linear-gradient(
+    45deg,
+    #e5e7eb,
+    #e5e7eb 8px,
+    #f3f4f6 8px,
+    #f3f4f6 16px
+  );
 }
 
 .property-list-content {
@@ -460,10 +492,18 @@ textarea:focus-visible {
   width: 160px;
 }
 
+/* Opacity must stay 1: starting at 0 left cards invisible if animation did not run. */
 .animate-in {
-  opacity: 0;
+  opacity: 1;
   transform: translateY(8px);
-  animation: cardIn 0.35s ease forwards;
+  animation: cardInSlide 0.35s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    transform: none;
+    animation: none;
+  }
 }
 
 .property-grid {
@@ -542,6 +582,11 @@ textarea:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
+  min-width: 0;
+}
+
+.details-images .property-display-image-inner {
+  grid-column: 1 / -1;
 }
 
 .details-image {
@@ -700,6 +745,12 @@ textarea:focus-visible {
 @keyframes cardIn {
   to {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardInSlide {
+  to {
     transform: translateY(0);
   }
 }

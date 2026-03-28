@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import EnquiryModal from '../components/EnquiryModal'
-
-const DEFAULT_PROPERTY_IMAGE =
-  'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80'
+import { PropertyDisplayImage } from '../components/PropertyDisplayImage'
 
 function PropertyDetails() {
   const { id } = useParams()
@@ -66,18 +64,11 @@ function PropertyDetails() {
     <section className="container details-page">
       <div className="details-grid">
         <div className="details-images">
-          <img
-            src={
-              property.imageUrl
-                ? `http://localhost:3000${property.imageUrl}`
-                : DEFAULT_PROPERTY_IMAGE
-            }
+          <PropertyDisplayImage
+            imageUrl={property.imageUrl}
             alt={property.name}
-            className="details-image"
-            onError={(event) => {
-              event.currentTarget.onerror = null
-              event.currentTarget.src = DEFAULT_PROPERTY_IMAGE
-            }}
+            imgClassName="details-image"
+            loading="eager"
           />
         </div>
 

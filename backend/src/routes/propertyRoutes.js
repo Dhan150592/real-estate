@@ -1,6 +1,8 @@
 import { Router } from 'express'
+import fs from 'fs'
 import multer from 'multer'
 import path from 'path'
+import { fileURLToPath } from 'url'
 import {
   createProperty,
   getProperties,
@@ -9,9 +11,15 @@ import {
 import { createEnquiry } from '../controllers/enquiryController.js'
 
 const router = Router()
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+const uploadsDir = path.resolve(__dirname, '../../uploads')
 
 const storage = multer.diskStorage({
-  destination: 'uploads/',
+  destination: (_req, _file, cb) => {
+    fs.mkdirSync(uploadsDir, { recursive: true })
+    cb(null, uploadsDir)
+  },
   filename: (_req, file, cb) => {
     const extension = path.extname(file.originalname)
     const fileName = `${Date.now()}-${Math.round(Math.random() * 1e9)}${extension}`

@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import EnquiryModal from '../components/EnquiryModal'
-
-const DEFAULT_PROPERTY_IMAGE =
-  'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80'
+import { PropertyDisplayImage } from '../components/PropertyDisplayImage'
 
 function Home() {
   const [properties, setProperties] = useState([])
@@ -80,19 +78,11 @@ function Home() {
                   style={{ animationDelay: `${Math.min(index * 70, 420)}ms` }}
                 >
                   <div className="property-list-image-wrap">
-                    <img
-                      src={
-                        property.imageUrl
-                          ? `http://localhost:3000${property.imageUrl}`
-                          : DEFAULT_PROPERTY_IMAGE
-                      }
+                    <PropertyDisplayImage
+                      imageUrl={property.imageUrl}
                       alt={property.name}
-                      className="property-card-image property-card-image-contain"
-                      loading="lazy"
-                      onError={(event) => {
-                        event.currentTarget.onerror = null
-                        event.currentTarget.src = DEFAULT_PROPERTY_IMAGE
-                      }}
+                      imgClassName="property-card-image property-card-image-contain"
+                      loading="eager"
                     />
                   </div>
 

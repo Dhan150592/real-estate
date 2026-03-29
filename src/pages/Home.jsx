@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import EnquiryModal from '../components/EnquiryModal'
 import { PropertyDisplayImage } from '../components/PropertyDisplayImage'
+import { formatCategoryLabel } from '../constants/propertyCategories'
+import { shouldShowSubCategoryOnSite } from '../constants/propertySubcategories'
 
 function Home() {
   const [properties, setProperties] = useState([])
@@ -73,6 +75,7 @@ function Home() {
             {!isLoading &&
               properties.map((property, index) => {
                 const isSoldOut = property.availability === false
+                const showSubCategory = shouldShowSubCategoryOnSite(property.subCategory)
                 return (
                 <article
                   key={property.id}
@@ -98,7 +101,7 @@ function Home() {
                   <div className="property-list-content">
                     <div className="property-list-head">
                       <h3>{property.name}</h3>
-                      <span className="property-type-badge">{property.category}</span>
+                      <span className="property-type-badge">{formatCategoryLabel(property.category)}</span>
                     </div>
                     <div className="property-badge-row">
                       {isSoldOut && (
@@ -129,24 +132,28 @@ function Home() {
                       {property.city}
                     </p>
 
-                    <div className="property-fact-grid">
-                      <div className="property-fact">
-                        <span className="fact-label">
-                          <span className="mini-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none">
-                              <path
-                                d="M4 8h16M8 4v8m8-8v8M4 12h16v8H4z"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
+                    <div
+                      className={`property-fact-grid${showSubCategory ? '' : ' property-fact-grid--no-type'}`}
+                    >
+                      {showSubCategory && (
+                        <div className="property-fact">
+                          <span className="fact-label">
+                            <span className="mini-icon" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" fill="none">
+                                <path
+                                  d="M4 8h16M8 4v8m8-8v8M4 12h16v8H4z"
+                                  stroke="currentColor"
+                                  strokeWidth="1.6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </span>
+                            Type
                           </span>
-                          Type
-                        </span>
-                        <span className="fact-value">{property.subCategory}</span>
-                      </div>
+                          <span className="fact-value">{property.subCategory}</span>
+                        </div>
+                      )}
                       <div className="property-fact">
                         <span className="fact-label">
                           <span className="mini-icon" aria-hidden="true">

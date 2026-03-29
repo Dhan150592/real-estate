@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { DEFAULT_PROPERTY_CATEGORY, PROPERTY_CATEGORY_OPTIONS } from '../constants/propertyCategories'
+import { PROPERTY_SUBCATEGORY_OPTIONS } from '../constants/propertySubcategories'
 
 const initialFormState = {
   name: '',
   city: '',
   subCategory: '1 BHK',
-  category: 'Villa',
+  category: DEFAULT_PROPERTY_CATEGORY,
   sqft: '',
   description: '',
 }
@@ -124,10 +126,11 @@ function UploadProperty() {
               onChange={handleChange}
               required
             >
-              <option value="1 BHK">1 BHK</option>
-              <option value="2 BHK">2 BHK</option>
-              <option value="3 BHK">3 BHK</option>
-              <option value="NA">NA</option>
+              {PROPERTY_SUBCATEGORY_OPTIONS.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
             </select>
           </label>
 
@@ -139,9 +142,11 @@ function UploadProperty() {
               onChange={handleChange}
               required
             >
-              <option value="Villa">Villa</option>
-              <option value="Apartment">Apartment</option>
-              <option value="Land">Land</option>
+              {PROPERTY_CATEGORY_OPTIONS.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
             </select>
           </label>
 

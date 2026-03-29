@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { PropertyDisplayImage } from '../../components/PropertyDisplayImage'
+import {
+  DEFAULT_PROPERTY_CATEGORY,
+  PROPERTY_CATEGORY_OPTIONS,
+} from '../../constants/propertyCategories'
+import { PROPERTY_SUBCATEGORY_OPTIONS } from '../../constants/propertySubcategories'
 
 const emptyForm = {
   name: '',
   city: '',
   subCategory: '1 BHK',
-  category: 'Villa',
+  category: DEFAULT_PROPERTY_CATEGORY,
   sqft: '',
   description: '',
   availability: true,
@@ -46,7 +51,7 @@ export default function AdminEditProperty() {
             name: data.name ?? '',
             city: data.city ?? '',
             subCategory: data.subCategory ?? '1 BHK',
-            category: data.category ?? 'Villa',
+            category: data.category ?? DEFAULT_PROPERTY_CATEGORY,
             sqft: data.sqft != null ? String(data.sqft) : '',
             description: data.description ?? '',
             availability: data.availability !== false,
@@ -193,19 +198,30 @@ export default function AdminEditProperty() {
           <label>
             Property Sub Category
             <select name="subCategory" value={formValues.subCategory} onChange={handleChange} required>
-              <option value="1 BHK">1 BHK</option>
-              <option value="2 BHK">2 BHK</option>
-              <option value="3 BHK">3 BHK</option>
-              <option value="NA">NA</option>
+              {PROPERTY_SUBCATEGORY_OPTIONS.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+              {formValues.subCategory &&
+                !PROPERTY_SUBCATEGORY_OPTIONS.includes(formValues.subCategory) && (
+                  <option value={formValues.subCategory}>{formValues.subCategory}</option>
+                )}
             </select>
           </label>
 
           <label>
             Property Category
             <select name="category" value={formValues.category} onChange={handleChange} required>
-              <option value="Villa">Villa</option>
-              <option value="Apartment">Apartment</option>
-              <option value="Land">Land</option>
+              {PROPERTY_CATEGORY_OPTIONS.map(({ value, label }) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+              {formValues.category &&
+                !PROPERTY_CATEGORY_OPTIONS.some((o) => o.value === formValues.category) && (
+                  <option value={formValues.category}>{formValues.category}</option>
+                )}
             </select>
           </label>
 

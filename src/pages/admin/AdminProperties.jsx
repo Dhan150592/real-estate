@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { formatCategoryLabel } from '../../constants/propertyCategories'
 
 export default function AdminProperties() {
   const [properties, setProperties] = useState([])
@@ -123,7 +124,7 @@ export default function AdminProperties() {
                     </Link>
                   </td>
                   <td>{row.city}</td>
-                  <td>{row.category}</td>
+                  <td>{formatCategoryLabel(row.category)}</td>
                   <td>
                     {row.availability === false ? (
                       <span className="admin-badge admin-badge-sold">Sold out</span>

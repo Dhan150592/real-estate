@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import EnquiryModal from '../components/EnquiryModal'
 import { PropertyDisplayImage } from '../components/PropertyDisplayImage'
+import { formatCategoryLabel } from '../constants/propertyCategories'
+import { shouldShowSubCategoryOnSite } from '../constants/propertySubcategories'
 
 function PropertyDetails() {
   const { id } = useParams()
@@ -61,6 +63,7 @@ function PropertyDetails() {
   }
 
   const isSoldOut = property.availability === false
+  const showSubCategory = shouldShowSubCategoryOnSite(property.subCategory)
 
   return (
     <section className="container details-page">
@@ -84,7 +87,7 @@ function PropertyDetails() {
         <div className="details-info">
           <h1>{property.name}</h1>
           {isSoldOut && <p className="details-sold-banner">This property is sold out.</p>}
-          <p className="price">{property.category}</p>
+          <p className="price">{formatCategoryLabel(property.category)}</p>
           <p className="muted meta-with-icon">
             <span className="mini-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
@@ -101,7 +104,7 @@ function PropertyDetails() {
             {property.city}
           </p>
           <ul className="details-list">
-            <li>Type: {property.subCategory}</li>
+            {showSubCategory && <li>Type: {property.subCategory}</li>}
             <li>Area: {property.sqft} sqft</li>
             <li>Posted Date: {new Date(property.createdAt).toLocaleDateString()}</li>
           </ul>

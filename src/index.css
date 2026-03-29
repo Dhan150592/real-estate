@@ -380,6 +380,10 @@ textarea:focus-visible {
   gap: 0.6rem;
 }
 
+.property-fact-grid--no-type {
+  grid-template-columns: 1fr;
+}
+
 .property-fact {
   background: #fff7dd;
   border: 1px solid #ebd79e;

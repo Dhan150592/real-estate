@@ -19,8 +19,9 @@ model Property {
   category    String
   sqft        Int
   description String?
-  imageUrl    String
-  createdAt   DateTime  @default(now())
+  imageUrl     String
+  availability Boolean  @default(true)
+  createdAt    DateTime @default(now())
   enquiries   Enquiry[]
 }
 

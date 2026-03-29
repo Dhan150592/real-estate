@@ -8,6 +8,8 @@ import UploadProperty from './pages/UploadProperty'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminHome from './pages/admin/AdminHome'
 import AdminEnquiries from './pages/admin/AdminEnquiries'
+import AdminProperties from './pages/admin/AdminProperties'
+import AdminEditProperty from './pages/admin/AdminEditProperty'
 
 function MainLayout() {
   const location = useLocation()
@@ -51,6 +53,8 @@ function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<AdminHome />} />
         <Route path="upload-property" element={<UploadProperty />} />
+        <Route path="properties" element={<AdminProperties />} />
+        <Route path="properties/:id/edit" element={<AdminEditProperty />} />
         <Route path="enquiries" element={<AdminEnquiries />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Route>

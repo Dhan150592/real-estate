@@ -5,8 +5,11 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import {
   createProperty,
+  deleteProperty,
   getProperties,
   getPropertyById,
+  patchProperty,
+  updateProperty,
 } from '../controllers/propertyController.js'
 import { createEnquiry, getEnquiries } from '../controllers/enquiryController.js'
 
@@ -32,6 +35,9 @@ const upload = multer({ storage })
 router.post('/properties', upload.single('image'), createProperty)
 router.get('/properties', getProperties)
 router.get('/properties/:id', getPropertyById)
+router.put('/properties/:id', upload.single('image'), updateProperty)
+router.patch('/properties/:id', patchProperty)
+router.delete('/properties/:id', deleteProperty)
 router.get('/enquiries', getEnquiries)
 router.post('/enquiries', createEnquiry)
 

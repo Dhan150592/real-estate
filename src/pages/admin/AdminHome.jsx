@@ -2,6 +2,11 @@ import { Link } from 'react-router-dom'
 
 const cards = [
   {
+    title: 'Properties',
+    description: 'List, edit, delete, and mark listings as sold out.',
+    to: '/admin/properties',
+  },
+  {
     title: 'Upload property',
     description: 'Add a new listing with image and details.',
     to: '/admin/upload-property',

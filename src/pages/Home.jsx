@@ -71,19 +71,28 @@ function Home() {
               ))}
 
             {!isLoading &&
-              properties.map((property, index) => (
+              properties.map((property, index) => {
+                const isSoldOut = property.availability === false
+                return (
                 <article
                   key={property.id}
-                  className="property-list-card animate-in"
+                  className={`property-list-card animate-in${isSoldOut ? ' property-list-card--sold-out' : ''}`}
                   style={{ animationDelay: `${Math.min(index * 70, 420)}ms` }}
                 >
                   <div className="property-list-image-wrap">
-                    <PropertyDisplayImage
-                      imageUrl={property.imageUrl}
-                      alt={property.name}
-                      imgClassName="property-card-image property-card-image-contain"
-                      loading="eager"
-                    />
+                    <div className="property-list-image-overlay-host">
+                      <PropertyDisplayImage
+                        imageUrl={property.imageUrl}
+                        alt={property.name}
+                        imgClassName="property-card-image property-card-image-contain"
+                        loading="eager"
+                      />
+                      {isSoldOut && (
+                        <div className="sold-out-watermark" role="img" aria-label="Sold out">
+                          Sold out
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div className="property-list-content">
@@ -92,6 +101,11 @@ function Home() {
                       <span className="property-type-badge">{property.category}</span>
                     </div>
                     <div className="property-badge-row">
+                      {isSoldOut && (
+                        <span className="property-sold-pill" aria-hidden="true">
+                          Sold out
+                        </span>
+                      )}
                       <span className="trust-badge">Verified</span>
                       <span className="trust-badge secondary">
                         {new Date(property.createdAt) > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
@@ -163,7 +177,10 @@ function Home() {
                       <button
                         type="button"
                         className="button secondary"
+                        disabled={isSoldOut}
+                        title={isSoldOut ? 'This property is sold out' : undefined}
                         onClick={() => {
+                          if (isSoldOut) return
                           setSelectedProperty(property)
                           setIsEnquiryOpen(true)
                         }}
@@ -173,7 +190,8 @@ function Home() {
                     </div>
                   </div>
                 </article>
-              ))}
+                )
+              })}
           </div>
 
           {!isLoading && properties.length === 0 && (

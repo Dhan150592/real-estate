@@ -1028,3 +1028,218 @@ textarea:focus-visible {
   color: #1d4ed8;
   font-weight: 600;
 }
+
+.property-list-image-overlay-host,
+.details-image-overlay-host {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.details-image-overlay-host {
+  grid-column: 1 / -1;
+}
+
+.sold-out-watermark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 2.8vw, 1.35rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  background: rgba(15, 23, 42, 0.72);
+  padding: 0.5rem 0.65rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.sold-out-watermark--large {
+  font-size: clamp(1rem, 3.2vw, 1.75rem);
+  padding: 0.6rem 0.85rem;
+}
+
+.property-list-card--sold-out .property-list-image-overlay-host {
+  opacity: 0.92;
+}
+
+.property-sold-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #fef3c7;
+  white-space: nowrap;
+}
+
+.details-sold-banner {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.admin-table-properties .admin-actions-cell {
+  min-width: 200px;
+  vertical-align: top;
+}
+
+.admin-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: center;
+}
+
+.admin-action-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1d4ed8;
+}
+
+.admin-action-link:hover {
+  text-decoration: underline;
+}
+
+.admin-action-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+}
+
+.admin-action-btn:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.admin-action-btn.admin-action-danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.admin-action-btn.admin-action-danger:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.admin-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+}
+
+.admin-badge-live {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.admin-badge-sold {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Override .upload-form label { display: grid } so checkbox + text stay on one row */
+.upload-form label.admin-checkbox-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  margin: 0.15rem 0 0;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1f2937;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1.35;
+}
+
+.upload-form label.admin-checkbox-label:hover {
+  border-color: #d1d5db;
+  background: #f9fafb;
+}
+
+.upload-form label.admin-checkbox-label input[type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  margin: 0;
+  flex-shrink: 0;
+  align-self: center;
+  accent-color: #1b4f9c;
+  cursor: pointer;
+}
+
+.admin-checkbox-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-checkbox-label input[type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #1b4f9c;
+  cursor: pointer;
+}
+
+.admin-edit-preview {
+  margin-bottom: 1rem;
+}
+
+.admin-edit-preview-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+}
+
+.admin-edit-preview-img {
+  max-height: 220px;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.admin-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}

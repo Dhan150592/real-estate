@@ -60,20 +60,30 @@ function PropertyDetails() {
     )
   }
 
+  const isSoldOut = property.availability === false
+
   return (
     <section className="container details-page">
       <div className="details-grid">
         <div className="details-images">
-          <PropertyDisplayImage
-            imageUrl={property.imageUrl}
-            alt={property.name}
-            imgClassName="details-image"
-            loading="eager"
-          />
+          <div className="details-image-overlay-host">
+            <PropertyDisplayImage
+              imageUrl={property.imageUrl}
+              alt={property.name}
+              imgClassName="details-image"
+              loading="eager"
+            />
+            {isSoldOut && (
+              <div className="sold-out-watermark sold-out-watermark--large" role="img" aria-label="Sold out">
+                Sold out
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="details-info">
           <h1>{property.name}</h1>
+          {isSoldOut && <p className="details-sold-banner">This property is sold out.</p>}
           <p className="price">{property.category}</p>
           <p className="muted meta-with-icon">
             <span className="mini-icon" aria-hidden="true">
@@ -101,7 +111,11 @@ function PropertyDetails() {
             <button
               type="button"
               className="button primary"
-              onClick={() => setIsModalOpen(true)}
+              disabled={isSoldOut}
+              title={isSoldOut ? 'This property is sold out' : undefined}
+              onClick={() => {
+                if (!isSoldOut) setIsModalOpen(true)
+              }}
             >
               Send Enquiry
             </button>
